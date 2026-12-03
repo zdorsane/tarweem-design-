@@ -1,0 +1,235 @@
+import { useId } from "react";
+import type { Project } from "@/lib/content";
+
+/**
+ * Original mockup scenes (pure SVG) used for concept slots until real project
+ * imagery is supplied. Each shows a deliverable "in context" — stationery,
+ * screens, packaging — in the Takween palette. No third-party work is used.
+ */
+const C = {
+  teal: "#13adb6",
+  tealLight: "#6ad9e0",
+  coral: "#ff6b57",
+  coralLight: "#ffa391",
+  sun: "#ffd166",
+  navy: "#082029",
+  navy2: "#0f2e3a",
+  cream: "#faf7f1",
+  sand: "#f3efe7",
+  white: "#ffffff",
+};
+
+const Svg = ({ children, bg }: { children: React.ReactNode; bg: string }) => (
+  <svg viewBox="0 0 800 600" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden>
+    <rect width="800" height="600" fill={bg} />
+    {children}
+  </svg>
+);
+
+const Shadow = ({ id }: { id: string }) => (
+  <defs>
+    <filter id={id} x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="22" stdDeviation="22" floodColor="#04131a" floodOpacity="0.28" />
+    </filter>
+  </defs>
+);
+
+/** Abstract brand mark used inside mockups (no real brand). */
+const Mark = ({ x, y, s = 1, a = C.teal, b = C.coral }: { x: number; y: number; s?: number; a?: string; b?: string }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <circle cx="0" cy="0" r="26" fill={a} />
+    <path d="M-26 0 A26 26 0 0 1 0 -26 L0 0 Z" fill={b} />
+    <circle cx="0" cy="0" r="9" fill={C.white} />
+  </g>
+);
+
+export function ProjectCover({ variant }: { variant: Project["cover"] }) {
+  // Unique per instance: covers render in several places (some hidden), and a
+  // duplicated filter id would resolve to a hidden copy and blank the artwork.
+  const uid = `pc${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const f = `url(#${uid})`;
+  switch (variant) {
+    // Brand identity — stationery flat-lay
+    case "orbit":
+      return (
+        <Svg bg={C.coral}>
+          <Shadow id={uid} />
+          <circle cx="680" cy="80" r="180" fill={C.coralLight} opacity=".5" />
+          <g filter={f} transform="rotate(-12 300 330)">
+            <rect x="120" y="180" width="360" height="460" rx="6" fill={C.cream} />
+            <Mark x={190} y={250} s={0.9} />
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <rect key={i} x="160" y={330 + i * 22} width={260 - (i % 3) * 50} height="8" rx="4" fill="#d4d6d2" />
+            ))}
+          </g>
+          <g filter={f} transform="rotate(8 560 360)">
+            <rect x="430" y="250" width="300" height="170" rx="10" fill={C.navy} />
+            <Mark x={500} y={335} s={1.1} a={C.tealLight} b={C.sun} />
+            <rect x="560" y="315" width="120" height="12" rx="6" fill={C.white} />
+            <rect x="560" y="340" width="80" height="8" rx="4" fill={C.tealLight} />
+          </g>
+          <g filter={f} transform="rotate(-4 560 470)">
+            <rect x="460" y="420" width="300" height="170" rx="10" fill={C.teal} />
+            <rect x="490" y="540" width="140" height="10" rx="5" fill={C.white} opacity=".9" />
+            <rect x="490" y="558" width="90" height="8" rx="4" fill={C.white} opacity=".6" />
+          </g>
+          <circle cx="110" cy="520" r="46" fill={C.sun} filter={f} />
+        </Svg>
+      );
+
+    // Web & digital — browser + phone
+    case "grid":
+      return (
+        <Svg bg={C.teal}>
+          <Shadow id={uid} />
+          <circle cx="120" cy="90" r="160" fill={C.tealLight} opacity=".45" />
+          <g filter={f}>
+            <rect x="80" y="110" width="520" height="360" rx="18" fill={C.white} />
+            <path d="M80 128 a18 18 0 0 1 18 -18 h484 a18 18 0 0 1 18 18 v20 h-520 Z" fill={C.navy} />
+            {[0, 1, 2].map((i) => (
+              <circle key={i} cx={106 + i * 18} cy="129" r="5" fill={[C.coral, C.sun, C.tealLight][i]} />
+            ))}
+            <rect x="115" y="180" width="230" height="28" rx="8" fill={C.navy} />
+            <rect x="115" y="218" width="190" height="28" rx="8" fill={C.navy} />
+            <rect x="115" y="262" width="200" height="9" rx="4.5" fill="#d4d6d2" />
+            <rect x="115" y="280" width="160" height="9" rx="4.5" fill="#d4d6d2" />
+            <rect x="115" y="308" width="110" height="34" rx="17" fill={C.coral} />
+            <rect x="370" y="172" width="200" height="180" rx="16" fill={C.sun} />
+            <circle cx="470" cy="262" r="52" fill={C.coral} />
+            <circle cx="470" cy="262" r="22" fill={C.cream} />
+            {[0, 1, 2].map((i) => (
+              <rect key={i} x={115 + i * 155} y="378" width="140" height="66" rx="12" fill={C.cream} />
+            ))}
+          </g>
+          <g filter={f} transform="rotate(6 640 380)">
+            <rect x="570" y="230" width="170" height="330" rx="28" fill={C.navy} />
+            <rect x="582" y="244" width="146" height="302" rx="20" fill={C.cream} />
+            <rect x="598" y="270" width="80" height="14" rx="7" fill={C.navy} />
+            <rect x="598" y="298" width="114" height="110" rx="14" fill={C.coral} />
+            <circle cx="655" cy="353" r="26" fill={C.sun} />
+            <rect x="598" y="424" width="100" height="8" rx="4" fill="#d4d6d2" />
+            <rect x="598" y="440" width="76" height="8" rx="4" fill="#d4d6d2" />
+            <rect x="598" y="476" width="114" height="34" rx="17" fill={C.teal} />
+          </g>
+        </Svg>
+      );
+
+    // Packaging — bottle & box range
+    case "stack":
+      return (
+        <Svg bg={C.sun}>
+          <Shadow id={uid} />
+          <circle cx="400" cy="640" r="330" fill="#ffdd85" />
+          <rect x="0" y="520" width="800" height="80" fill="#f5b83d" />
+          {[
+            { x: 140, h: 300, body: C.navy, label: C.teal },
+            { x: 310, h: 360, body: C.teal, label: C.cream },
+            { x: 480, h: 300, body: C.coral, label: C.navy },
+          ].map((b, i) => (
+            <g key={i} filter={f}>
+              <rect x={b.x + 30} y={520 - b.h - 40} width="60" height="44" rx="10" fill={C.navy2} />
+              <rect x={b.x} y={520 - b.h} width="120" height={b.h} rx="30" fill={b.body} />
+              <rect x={b.x + 16} y={520 - b.h * 0.6} width="88" height="110" rx="10" fill={b.label} />
+              <Mark x={b.x + 60} y={520 - b.h * 0.6 + 42} s={0.62} a={i === 1 ? C.coral : C.teal} b={i === 1 ? C.sun : C.coral} />
+              <rect x={b.x + 30} y={520 - b.h * 0.6 + 80} width="60" height="7" rx="3.5" fill={i === 1 ? C.navy : C.white} opacity=".7" />
+            </g>
+          ))}
+          <g filter={f}>
+            <rect x="630" y="380" width="130" height="140" rx="8" fill={C.cream} />
+            <path d="M630 380 l30 -30 h130 l-30 30 Z" fill={C.white} />
+            <path d="M760 380 l30 -30 v140 l-30 30 Z" fill="#e8e4dc" />
+            <Mark x={695} y={450} s={0.7} />
+          </g>
+        </Svg>
+      );
+
+    // Editorial — open magazine spread
+    case "type":
+      return (
+        <Svg bg={C.sand}>
+          <Shadow id={uid} />
+          <g filter={f} transform="rotate(-6 400 300)">
+            <rect x="120" y="120" width="280" height="380" fill={C.white} />
+            <rect x="400" y="120" width="280" height="380" fill={C.navy} />
+            <rect x="396" y="120" width="8" height="380" fill="#000" opacity=".12" />
+            <rect x="150" y="160" width="150" height="20" rx="4" fill={C.navy} />
+            <rect x="150" y="188" width="110" height="20" rx="4" fill={C.navy} />
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+              <rect key={i} x="150" y={232 + i * 16} width={210 - (i % 3) * 30} height="6" rx="3" fill="#d4d6d2" />
+            ))}
+            <rect x="150" y="370" width="220" height="100" rx="6" fill={C.teal} />
+            <circle cx="320" cy="420" r="34" fill={C.sun} />
+            <text x="430" y="290" fontFamily="Arial Black, Arial, sans-serif" fontSize="150" fontWeight="900" fill={C.coral}>
+              24
+            </text>
+            <rect x="430" y="330" width="200" height="8" rx="4" fill={C.white} opacity=".35" />
+            <rect x="430" y="348" width="160" height="8" rx="4" fill={C.white} opacity=".35" />
+            <rect x="430" y="400" width="60" height="60" rx="30" fill={C.tealLight} />
+            <rect x="505" y="400" width="60" height="60" rx="8" fill={C.sun} />
+          </g>
+          <circle cx="700" cy="90" r="40" fill={C.coral} opacity=".9" />
+        </Svg>
+      );
+
+    // Social content — phone feed + floating posts
+    case "wave":
+      return (
+        <Svg bg={C.navy}>
+          <Shadow id={uid} />
+          <circle cx="620" cy="120" r="200" fill={C.teal} opacity=".25" />
+          <circle cx="160" cy="520" r="160" fill={C.coral} opacity=".22" />
+          <g filter={f}>
+            <rect x="300" y="60" width="200" height="420" rx="32" fill={C.navy2} />
+            <rect x="313" y="74" width="174" height="392" rx="22" fill={C.cream} />
+            <rect x="321" y="88" width="70" height="10" rx="5" fill={C.navy} />
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <rect key={i} x={321 + (i % 2) * 82} y={110 + Math.floor(i / 2) * 110} width="76" height="100" rx="10" fill={[C.coral, C.teal, C.sun, C.navy, C.tealLight, C.coralLight][i]} />
+            ))}
+          </g>
+          <g filter={f} transform="rotate(-10 180 250)">
+            <rect x="90" y="150" width="190" height="210" rx="16" fill={C.sun} />
+            <text x="115" y="250" fontFamily="Arial Black, Arial, sans-serif" fontSize="44" fontWeight="900" fill={C.navy}>
+              NEW
+            </text>
+            <rect x="115" y="275" width="120" height="10" rx="5" fill={C.navy} opacity=".5" />
+          </g>
+          <g filter={f} transform="rotate(9 620 380)">
+            <rect x="530" y="280" width="190" height="210" rx="16" fill={C.coral} />
+            <Mark x={625} y={360} s={1.3} a={C.cream} b={C.navy} />
+            <rect x="565" y="430" width="120" height="10" rx="5" fill={C.cream} opacity=".8" />
+          </g>
+        </Svg>
+      );
+
+    // Motion — animation frames on a film strip
+    case "arc":
+    default:
+      return (
+        <Svg bg={C.cream}>
+          <Shadow id={uid} />
+          <rect x="0" y="210" width="800" height="200" fill={C.navy} />
+          {[0, 1, 2, 3, 4].map((i) => (
+            <g key={i} filter={f}>
+              <rect x={40 + i * 150} y="230" width="130" height="160" rx="14" fill={i === 2 ? C.teal : C.navy2} />
+              <g transform={`translate(${105 + i * 150} 310) rotate(${i * 45}) scale(${0.6 + i * 0.12})`}>
+                <circle r="26" fill={i === 2 ? C.cream : C.teal} />
+                <path d="M-26 0 A26 26 0 0 1 0 -26 L0 0 Z" fill={C.coral} />
+                <circle r="9" fill={i === 2 ? C.teal : C.cream} />
+              </g>
+            </g>
+          ))}
+          {Array.from({ length: 20 }).map((_, i) => (
+            <rect key={`t${i}`} x={12 + i * 40} y="218" width="18" height="8" rx="2" fill={C.cream} opacity=".3" />
+          ))}
+          {Array.from({ length: 20 }).map((_, i) => (
+            <rect key={`b${i}`} x={12 + i * 40} y="394" width="18" height="8" rx="2" fill={C.cream} opacity=".3" />
+          ))}
+          <path d="M120 140 C 260 60, 520 60, 680 140" stroke={C.coral} strokeWidth="5" fill="none" strokeDasharray="2 14" strokeLinecap="round" />
+          <circle cx="680" cy="140" r="12" fill={C.coral} />
+          <rect x="260" y="470" width="280" height="10" rx="5" fill="#e8e4dc" />
+          <rect x="260" y="470" width="170" height="10" rx="5" fill={C.sun} />
+          <circle cx="430" cy="475" r="14" fill={C.navy} />
+        </Svg>
+      );
+  }
+}
