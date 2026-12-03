@@ -7,6 +7,10 @@
   Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · Motion · Lenis
 </p>
 
+<p align="center">
+  <a href="https://takween-design-topaz.vercel.app"><strong>Voir le site en ligne</strong></a>
+</p>
+
 ---
 
 ## Aperçu
@@ -34,6 +38,12 @@
 | Accueil | Menu | Services | Portfolio |
 | --- | --- | --- | --- |
 | <img src="docs/screenshots/m-01-hero.png" width="200" alt="Accueil mobile" /> | <img src="docs/screenshots/m-02-menu.png" width="200" alt="Menu mobile" /> | <img src="docs/screenshots/m-03-services.png" width="200" alt="Services mobile" /> | <img src="docs/screenshots/m-04-work.png" width="200" alt="Portfolio mobile" /> |
+
+## Déploiement
+
+Le site est hébergé sur Vercel (projet `takween-design`) et relié à ce dépôt : chaque push sur `main` déclenche un déploiement en production.
+
+Le domaine Vercel sert d'URL canonique par défaut. Pour un domaine personnalisé, ajoutez-le dans Vercel, puis définissez `NEXT_PUBLIC_SITE_URL`.
 
 ## Lancer le projet
 
