@@ -16,7 +16,10 @@ import { Fingerprint, PenTool, MonitorSmartphone, Package, Megaphone, Clapperboa
 export const site = {
   name: "Takween Design",
   shortName: "Takween",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // Explicit URL wins; on Vercel, fall back to the project's production domain.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
   // PLACEHOLDER — positioning line
   tagline: "Design that gives form to ideas.",
   // PLACEHOLDER — meta description
