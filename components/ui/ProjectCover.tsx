@@ -43,12 +43,164 @@ const Mark = ({ x, y, s = 1, a = C.teal, b = C.coral }: { x: number; y: number; 
   </g>
 );
 
+const FONT = "var(--font-open-sans), Arial, sans-serif";
+const SCRIPT = "var(--font-kalam), cursive";
+
+/** One tile of the logo board: an original mark for an invented brand. */
+const LogoTile = ({ x, y, bg, name, ink, children }: { x: number; y: number; bg: string; name: string; ink: string; children: React.ReactNode }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <rect width="216" height="180" rx="18" fill={bg} />
+    <g transform="translate(108 72)">{children}</g>
+    <text x="108" y="150" textAnchor="middle" fontFamily={FONT} fontSize="17" fontWeight="800" letterSpacing="4" fill={ink}>
+      {name}
+    </text>
+  </g>
+);
+
+/** A tea box drawn in simple 3/4 perspective. */
+const TeaBox = ({ x, color, flavour, pattern }: { x: number; color: string; flavour: string; pattern: "dots" | "leaves" | "waves" }) => (
+  <g>
+    <path d={`M${x} 200 l30 -26 h150 l-30 26 Z`} fill={C.white} />
+    <path d={`M${x + 150} 200 l30 -26 v270 l-30 26 Z`} fill="#000" opacity=".18" />
+    <path d={`M${x + 150} 200 l30 -26 v270 l-30 26 Z`} fill={color} opacity=".75" />
+    <rect x={x} y="200" width="150" height="270" fill={color} />
+    {pattern === "dots" &&
+      Array.from({ length: 12 }).map((_, i) => <circle key={i} cx={x + 22 + (i % 4) * 36} cy={222 + Math.floor(i / 4) * 30} r="7" fill={C.white} opacity=".35" />)}
+    {pattern === "leaves" &&
+      Array.from({ length: 6 }).map((_, i) => (
+        <path key={i} d={`M${x + 25 + (i % 3) * 50} ${236 + Math.floor(i / 3) * 40} q14 -22 28 0 q-14 22 -28 0 Z`} fill={C.white} opacity=".4" />
+      ))}
+    {pattern === "waves" &&
+      [0, 1, 2].map((i) => <path key={i} d={`M${x} ${230 + i * 26} q19 -12 38 0 t38 0 t38 0 t36 0`} stroke={C.white} strokeWidth="5" fill="none" opacity=".45" />)}
+    <rect x={x + 16} y="320" width="118" height="110" rx="8" fill={C.cream} />
+    <text x={x + 75} y="356" textAnchor="middle" fontFamily={FONT} fontSize="18" fontWeight="800" letterSpacing="3" fill={C.navy}>
+      OLIVRA
+    </text>
+    <text x={x + 75} y="383" textAnchor="middle" fontFamily={SCRIPT} fontSize="20" fontWeight="700" fill={color}>
+      {flavour}
+    </text>
+    <rect x={x + 45} y="400" width="60" height="6" rx="3" fill={C.navy} opacity=".3" />
+  </g>
+);
+
 export function ProjectCover({ variant }: { variant: Project["cover"] }) {
   // Unique per instance: covers render in several places (some hidden), and a
   // duplicated filter id would resolve to a hidden copy and blank the artwork.
   const uid = `pc${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const f = `url(#${uid})`;
   switch (variant) {
+    // Logo & Branding — a board of original marks for invented brands
+    case "logos":
+      return (
+        <Svg bg={C.sand}>
+          <Shadow id={uid} />
+          <g filter={f}>
+            <LogoTile x={60} y={100} bg={C.navy} name="SAHROU" ink={C.white}>
+              <circle cx="0" cy="8" r="30" fill={C.sun} />
+              <path d="M-56 30 q28 -26 56 -8 q28 18 56 -10 v26 h-112 Z" fill={C.coral} />
+              <rect x="-58" y="40" width="116" height="10" fill={C.navy} />
+            </LogoTile>
+            <LogoTile x={292} y={100} bg={C.teal} name="MAWJA" ink={C.white}>
+              {[0, 1, 2].map((i) => (
+                <path key={i} d={`M-48 ${-22 + i * 20} q12 -14 24 0 t24 0 t24 0 t24 0`} stroke={C.white} strokeWidth="7" strokeLinecap="round" fill="none" />
+              ))}
+            </LogoTile>
+            <LogoTile x={524} y={100} bg={C.white} name="OLIVRA" ink={C.navy}>
+              <circle cx="0" cy="0" r="40" fill="none" stroke={C.teal} strokeWidth="5" />
+              <path d="M-20 22 q-4 -40 34 -48 q4 40 -34 48 Z" fill={C.teal} />
+              <path d="M-20 22 q14 -20 30 -40" stroke={C.white} strokeWidth="3" fill="none" />
+              <circle cx="22" cy="18" r="8" fill={C.coral} />
+            </LogoTile>
+            <LogoTile x={60} y={312} bg={C.coral} name="KAHWATI" ink={C.navy}>
+              <ellipse cx="0" cy="0" rx="28" ry="40" transform="rotate(25)" fill={C.navy} />
+              <path d="M-10 -34 q22 34 0 68" transform="rotate(25)" stroke={C.coral} strokeWidth="5" fill="none" strokeLinecap="round" />
+            </LogoTile>
+            <LogoTile x={292} y={312} bg={C.sun} name="NOURA" ink={C.navy}>
+              <rect x="-30" y="-30" width="60" height="60" fill={C.navy} />
+              <rect x="-30" y="-30" width="60" height="60" fill={C.navy} transform="rotate(45)" />
+              <circle cx="0" cy="0" r="16" fill={C.sun} />
+            </LogoTile>
+            <LogoTile x={524} y={312} bg={C.cream} name="FENKA" ink={C.navy}>
+              <path d="M-42 -36 l22 22 h40 l22 -22 l-6 44 l-36 34 l-36 -34 Z" fill={C.coral} />
+              <path d="M-20 -14 h40 l-20 48 Z" fill={C.white} />
+              <circle cx="-14" cy="0" r="4" fill={C.navy} />
+              <circle cx="14" cy="0" r="4" fill={C.navy} />
+            </LogoTile>
+          </g>
+        </Svg>
+      );
+
+    // Packaging — tea box range
+    case "tea":
+      return (
+        <Svg bg={C.tealLight}>
+          <Shadow id={uid} />
+          <circle cx="120" cy="90" r="150" fill={C.white} opacity=".3" />
+          <rect x="0" y="470" width="800" height="130" fill={C.teal} />
+          <g filter={f}>
+            <TeaBox x={90} color={C.coral} flavour="Berry" pattern="dots" />
+            <TeaBox x={300} color={C.navy} flavour="Mint" pattern="leaves" />
+            <TeaBox x={510} color="#f5b83d" flavour="Citrus" pattern="waves" />
+          </g>
+          <g filter={f}>
+            <path d="M690 420 h80 l-10 60 h-60 Z" fill={C.white} />
+            <path d="M770 432 q26 6 0 30" stroke={C.white} strokeWidth="8" fill="none" />
+            <ellipse cx="730" cy="420" rx="40" ry="8" fill="#c98a3a" />
+          </g>
+          {[0, 1].map((i) => (
+            <path key={i} d={`M${718 + i * 22} 400 q-12 -20 0 -40 q12 -20 0 -40`} stroke={C.white} strokeWidth="5" strokeLinecap="round" fill="none" opacity=".8" />
+          ))}
+        </Svg>
+      );
+
+    // Print & Advertising — posters and a roll-up banner
+    case "poster":
+      return (
+        <Svg bg={C.cream}>
+          <Shadow id={uid} />
+          <rect x="0" y="500" width="800" height="100" fill="#e8e4dc" />
+          <g filter={f} transform="rotate(-3 220 280)">
+            <rect x="90" y="70" width="260" height="370" fill={C.coral} />
+            <text x="112" y="165" fontFamily={FONT} fontSize="50" fontWeight="800" letterSpacing="-1" fill={C.navy}>
+              SUMMER
+            </text>
+            <text x="115" y="232" fontFamily={SCRIPT} fontSize="56" fontWeight="700" fill={C.white}>
+              Sale
+            </text>
+            <circle cx="270" cy="340" r="58" fill={C.sun} />
+            <text x="270" y="356" textAnchor="middle" fontFamily={FONT} fontSize="42" fontWeight="800" fill={C.navy}>
+              -50%
+            </text>
+            <rect x="115" y="400" width="110" height="10" rx="5" fill={C.navy} opacity=".5" />
+          </g>
+          <g filter={f} transform="rotate(4 480 260)">
+            <rect x="380" y="90" width="200" height="280" fill={C.navy} />
+            <circle cx="480" cy="190" r="60" fill={C.teal} />
+            <rect x="450" y="160" width="60" height="60" fill={C.coral} transform="rotate(45 480 190)" />
+            <text x="480" y="300" textAnchor="middle" fontFamily={FONT} fontSize="34" fontWeight="800" letterSpacing="4" fill={C.white}>
+              OPEN
+            </text>
+            <text x="480" y="335" textAnchor="middle" fontFamily={SCRIPT} fontSize="24" fontWeight="700" fill={C.sun}>
+              soon
+            </text>
+          </g>
+          <g filter={f}>
+            <rect x="620" y="60" width="130" height="430" rx="4" fill={C.teal} />
+            <rect x="640" y="90" width="90" height="90" rx="45" fill={C.sun} />
+            <Mark x={685} y={135} s={0.9} a={C.navy} b={C.coral} />
+            <rect x="640" y="210" width="90" height="14" rx="7" fill={C.white} />
+            <rect x="640" y="234" width="64" height="10" rx="5" fill={C.white} opacity=".6" />
+            <rect x="640" y="400" width="90" height="34" rx="17" fill={C.coral} />
+            <rect x="605" y="490" width="160" height="16" rx="8" fill={C.navy2} />
+          </g>
+          <g filter={f} transform="rotate(-14 200 540)">
+            <rect x="140" y="480" width="120" height="80" fill={C.white} />
+            <rect x="152" y="492" width="60" height="10" rx="5" fill={C.coral} />
+            <rect x="152" y="510" width="90" height="6" rx="3" fill="#d4d6d2" />
+          </g>
+        </Svg>
+      );
+
     // Brand identity — stationery flat-lay
     case "orbit":
       return (

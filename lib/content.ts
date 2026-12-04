@@ -137,7 +137,7 @@ export type Project = {
   year?: string;
   description: string;
   /** Visual composition used until real imagery is supplied. */
-  cover: "orbit" | "grid" | "stack" | "wave" | "type" | "arc" | "pouch";
+  cover: "orbit" | "grid" | "stack" | "wave" | "type" | "arc" | "pouch" | "logos" | "tea" | "poster";
   /**
    * Real artwork: put the file in /public/images/work/ and set e.g. "/images/work/logo-01.jpg".
    * Only add work Takween Design actually created (it is shown as studio work).
@@ -154,11 +154,14 @@ export type Project = {
 // `category` must be one of `workCategories`.
 export const projects: Project[] = [
   { id: "b1", title: "Identity system", category: "Logo & Branding", description: "Concept visual for a brand identity: logo mark, business cards and letterhead working as one system.", cover: "orbit", placeholder: true },
+  { id: "b3", title: "Logo collection", category: "Logo & Branding", description: "Concept visual: six original logos for invented brands, from emblem to monogram, each built on simple geometry.", cover: "logos", placeholder: true },
   { id: "b2", title: "Logo exploration", category: "Logo & Branding", description: "Concept visual showing a logo mark explored and refined across several variations.", cover: "arc", placeholder: true },
   { id: "k1", title: "Product range", category: "Packaging", description: "Concept visual for a packaging range: bottles and boxes sharing one recognisable visual language.", cover: "stack", placeholder: true },
   { id: "k2", title: "Pouch collection", category: "Packaging", description: "Concept visual for stand-up pouches: one structure, a colour per flavour.", cover: "pouch", placeholder: true },
+  { id: "k3", title: "Tea range", category: "Packaging", description: "Concept visual for an invented tea brand: one box system, a colour and a pattern per flavour.", cover: "tea", placeholder: true },
   { id: "p1", title: "Brochure & catalogue", category: "Print & Advertising", description: "Concept visual for print: a brochure spread with a bold typographic grid.", cover: "type", placeholder: true },
   { id: "p2", title: "Ad campaign", category: "Print & Advertising", description: "Concept visual for an advertising campaign: posters and social ads built on one idea.", cover: "wave", placeholder: true },
+  { id: "p3", title: "Posters & roll-up", category: "Print & Advertising", description: "Concept visual for a retail campaign: posters, a roll-up banner and flyers sharing one bold visual idea.", cover: "poster", placeholder: true },
 ];
 
 // PLACEHOLDER — differentiators phrased as commitments, not claims.
