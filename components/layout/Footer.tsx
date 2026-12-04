@@ -11,7 +11,7 @@ export function Footer() {
   const contactRows = [
     phone && { icon: <Phone className="size-4.5" aria-hidden />, label: "Phone", value: phone, href: `tel:${phoneHref || phone.replace(/\s/g, "")}` },
     email && { icon: <Mail className="size-4.5" aria-hidden />, label: "Email", value: email, href: `mailto:${email}` },
-    ...site.socials.map((s) => ({ icon: <SocialIcon label={s.label} className="size-4.5" />, label: s.label, value: s.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""), href: s.href, external: true })),
+    ...site.socials.map((s) => ({ icon: <SocialIcon label={s.label} className="size-4.5" />, label: s.label, value: site.name, href: s.href, external: true })),
     location && { icon: <MapPin className="size-4.5" aria-hidden />, label: "Studio", value: location },
   ].filter(Boolean) as { icon: React.ReactNode; label: string; value: string; href?: string; external?: boolean }[];
 

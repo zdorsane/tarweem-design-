@@ -36,7 +36,9 @@ export const site = {
   },
   // Add the exact profile URL to show the Instagram icon in the footer and contact section, e.g.
   // { label: "Instagram", href: "https://www.instagram.com/<handle>/" }
-  socials: [] as { label: "Instagram" | "Facebook" | "Behance" | "LinkedIn"; href: string }[],
+  socials: [
+    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61577817265183" },
+  ] as { label: "Instagram" | "Facebook" | "Behance" | "LinkedIn"; href: string }[],
 };
 
 export const nav = [
