@@ -8,6 +8,7 @@ import { LIMITS, validateContact, type ContactErrors, type ContactPayload } from
 import { cn, SUBJECT_EVENT } from "@/lib/utils";
 import { SectionHeading } from "../ui/SectionHeading";
 import { Reveal } from "../ui/Reveal";
+import { SocialIcon } from "../ui/SocialIcon";
 
 type Status = { state: "idle" | "submitting" | "success" } | { state: "error"; message: string };
 
@@ -80,7 +81,7 @@ export function Contact() {
 
   const details = [
     site.contact.email && { icon: Mail, label: "Email", value: site.contact.email, href: `mailto:${site.contact.email}` },
-    site.contact.phone && { icon: Phone, label: "Phone", value: site.contact.phone, href: `tel:${site.contact.phone.replace(/\s/g, "")}` },
+    site.contact.phone && { icon: Phone, label: "Phone", value: site.contact.phone, href: `tel:${site.contact.phoneHref || site.contact.phone.replace(/\s/g, "")}` },
     site.contact.location && { icon: MapPin, label: "Studio", value: site.contact.location },
     site.contact.hours && { icon: Clock, label: "Hours", value: site.contact.hours },
   ].filter(Boolean) as { icon: typeof Mail; label: string; value: string; href?: string }[];
@@ -88,7 +89,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="section-y relative">
       <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-5">
+        <div className="min-w-0 lg:col-span-5">
           <SectionHeading id="contact-title" eyebrow={contact.eyebrow} title={contact.title} intro={contact.text} />
 
           {details.length > 0 && (
@@ -100,9 +101,9 @@ export function Contact() {
                       <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-700 transition-colors duration-500 group-hover:bg-brand-500 group-hover:text-ink-950">
                         <Icon className="size-5" aria-hidden />
                       </span>
-                      <span>
+                      <span className="min-w-0">
                         <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-mist-500">{label}</span>
-                        <span className="mt-0.5 block text-lg font-semibold text-ink-900">{value}</span>
+                        <span className="mt-0.5 block text-base font-semibold text-ink-900 [overflow-wrap:anywhere] sm:text-lg">{value}</span>
                       </span>
                       {href && <ArrowUpRight className="ml-auto size-5 text-mist-400 transition-all duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-700" aria-hidden />}
                     </>
@@ -128,7 +129,8 @@ export function Contact() {
               <ul className="mt-8 flex flex-wrap gap-2" aria-label="Social media">
                 {site.socials.map((s) => (
                   <li key={s.href}>
-                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full px-4 py-2 text-sm font-semibold text-ink-700 ring-1 ring-mist-200 transition-colors hover:bg-ink-900 hover:text-white">
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-ink-700 ring-1 ring-mist-200 transition-colors hover:bg-ink-900 hover:text-white">
+                      <SocialIcon label={s.label} className="size-4" />
                       {s.label}
                     </a>
                   </li>

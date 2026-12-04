@@ -1,11 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowUpRight, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { projects, type Project } from "@/lib/content";
-import { prefillContactSubject } from "@/lib/utils";
+import { projects, workCategories, type Project } from "@/lib/content";
+import { cn, prefillContactSubject, WORK_FILTER_EVENT } from "@/lib/utils";
 import { ProjectCover } from "../ui/ProjectCover";
 import { SampleTag } from "../ui/SampleTag";
 import { Reveal, RevealGroup, RevealItem } from "../ui/Reveal";
@@ -14,23 +14,75 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 function Cover({ project, sizes }: { project: Project; sizes: string }) {
-  return project.image ? <Image src={project.image} alt="" fill sizes={sizes} className="object-cover" /> : <ProjectCover variant={project.cover} />;
+  return project.image ? (
+    <Image src={project.image} alt={project.imageAlt ?? project.title} fill sizes={sizes} className="object-cover" />
+  ) : (
+    <ProjectCover variant={project.cover} />
+  );
 }
 
-const intro = "Concept pieces showing the kind of work we craft. Real case studies will replace them soon.";
+const ALL = "All";
+const hasConcepts = projects.some((p) => p.placeholder);
+const intro = hasConcepts
+  ? "Logo & branding, packaging, print & advertising. Concept pieces are shown until real case studies are added."
+  : "A selection of logo & branding, packaging, and print & advertising projects.";
+
+type FilterProps = { filter: string; setFilter: (f: string) => void };
 
 export function Portfolio() {
   const [selected, setSelected] = useState<Project | null>(null);
+  const [filter, setFilter] = useState(ALL);
+  const visible = filter === ALL ? projects : projects.filter((p) => p.category === filter);
+
+  // Services → "See projects" opens the matching category
+  useEffect(() => {
+    const on = (e: Event) => setFilter((e as CustomEvent<string>).detail);
+    window.addEventListener(WORK_FILTER_EVENT, on);
+    return () => window.removeEventListener(WORK_FILTER_EVENT, on);
+  }, []);
+
   return (
     <section id="work" aria-labelledby="work-title" className="relative bg-mist-50">
-      <HorizontalGallery onOpen={setSelected} />
-      <MobileGallery onOpen={setSelected} />
+      <HorizontalGallery items={visible} filter={filter} setFilter={setFilter} onOpen={setSelected} />
+      <MobileGallery items={visible} filter={filter} setFilter={setFilter} onOpen={setSelected} />
       <ProjectDialog project={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }
 
-function Heading({ className, withId }: { className?: string; withId?: boolean }) {
+function Filters({ filter, setFilter, layoutId }: FilterProps & { layoutId: string }) {
+  const cats = [ALL, ...workCategories];
+  return (
+    <div role="group" aria-label="Filter projects by category" className="mt-8 flex flex-wrap gap-2">
+      {cats.map((c) => {
+        const active = c === filter;
+        const count = c === ALL ? projects.length : projects.filter((p) => p.category === c).length;
+        return (
+          <button
+            key={c}
+            type="button"
+            aria-pressed={active}
+            onClick={() => setFilter(c)}
+            className={cn(
+              "relative rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300",
+              active ? "text-white" : "bg-white text-ink-700 ring-1 ring-inset ring-mist-200 hover:ring-ink-900",
+            )}
+          >
+            {active && (
+              <motion.span layoutId={layoutId} className="absolute inset-0 rounded-full bg-ink-900" transition={{ type: "spring", stiffness: 380, damping: 32 }} aria-hidden />
+            )}
+            <span className="relative">
+              {c}
+              <sup className={cn("ml-1 font-script text-xs", active ? "text-sun-300" : "text-coral-500")}>{count}</sup>
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function Heading({ className, withId, filter, setFilter, layoutId }: { className?: string; withId?: boolean; layoutId: string } & FilterProps) {
   return (
     <div className={className}>
       <p className="eyebrow flex items-center gap-3 text-coral-600">
@@ -41,12 +93,13 @@ function Heading({ className, withId }: { className?: string; withId?: boolean }
         Projects that take <span className="accent-script">shape</span>.
       </h2>
       <p className="lead mt-6 max-w-md text-pretty">{intro}</p>
+      <Filters filter={filter} setFilter={setFilter} layoutId={layoutId} />
     </div>
   );
 }
 
 /* ---------------- Desktop: pinned horizontal scroll ---------------- */
-function HorizontalGallery({ onOpen }: { onOpen: (p: Project) => void }) {
+function HorizontalGallery({ items, filter, setFilter, onOpen }: { items: Project[]; onOpen: (p: Project) => void } & FilterProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [distance, setDistance] = useState(0);
@@ -77,10 +130,22 @@ function HorizontalGallery({ onOpen }: { onOpen: (p: Project) => void }) {
         <div className="pointer-events-none absolute -left-40 top-10 size-[32rem] rounded-full bg-coral-200/40 blur-[120px]" aria-hidden />
         <div className="pointer-events-none absolute -right-40 bottom-0 size-[28rem] rounded-full bg-brand-200/50 blur-[120px]" aria-hidden />
         <motion.div ref={trackRef} style={{ x }} className="relative flex w-max items-center gap-8 pl-[max(3rem,calc((100vw-1320px)/2+3rem))] pr-[8vw]">
-          <Heading withId className="w-[30vw] max-w-[440px] shrink-0 pr-6" />
-          {projects.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} onOpen={() => onOpen(p)} className="w-[44vw] max-w-[680px] shrink-0" tall={i % 2 === 0} />
-          ))}
+          <Heading withId layoutId="filter-desktop" filter={filter} setFilter={setFilter} className="w-[32vw] max-w-[460px] shrink-0 pr-6" />
+          <AnimatePresence mode="popLayout" initial={false}>
+            {items.map((p, i) => (
+              <motion.div
+                key={p.id}
+                layout={!reduce}
+                className="shrink-0"
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.94 }}
+                transition={{ duration: 0.55, ease: EASE }}
+              >
+                <ProjectCard project={p} index={projects.indexOf(p)} onOpen={() => onOpen(p)} className="w-[44vw] max-w-[680px]" tall={i % 2 === 0} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
           <EndCard />
         </motion.div>
         <div className="container-x relative mt-10 flex items-center gap-6">
@@ -88,7 +153,7 @@ function HorizontalGallery({ onOpen }: { onOpen: (p: Project) => void }) {
           <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-mist-200">
             <motion.div style={{ scaleX: scrollYProgress }} className="absolute inset-0 origin-left rounded-full bg-[image:var(--gradient-sunset)]" />
           </div>
-          <span className="font-display text-sm font-bold text-ink-900">0{projects.length}</span>
+          <span className="font-display text-sm font-bold text-ink-900">0{items.length}</span>
         </div>
       </div>
     </div>
@@ -118,17 +183,17 @@ function EndCard() {
 }
 
 /* ---------------- Mobile / tablet: stacked cards ---------------- */
-function MobileGallery({ onOpen }: { onOpen: (p: Project) => void }) {
+function MobileGallery({ items, filter, setFilter, onOpen }: { items: Project[]; onOpen: (p: Project) => void } & FilterProps) {
   return (
     <div className="section-y lg:hidden">
       <div className="container-x">
         <Reveal>
-          <Heading withId />
+          <Heading withId layoutId="filter-mobile" filter={filter} setFilter={setFilter} />
         </Reveal>
-        <RevealGroup className="mt-12 grid gap-8 md:grid-cols-2">
-          {projects.map((p, i) => (
+        <RevealGroup key={filter} className="mt-12 grid gap-8 md:grid-cols-2">
+          {items.map((p) => (
             <RevealItem key={p.id}>
-              <ProjectCard project={p} index={i} onOpen={() => onOpen(p)} />
+              <ProjectCard project={p} index={projects.indexOf(p)} onOpen={() => onOpen(p)} />
             </RevealItem>
           ))}
         </RevealGroup>

@@ -45,6 +45,7 @@ const jsonLd = {
   logo: `${site.url}/brand/logo.svg`,
   description: site.description,
   ...(site.contact.email && { email: site.contact.email }),
+  ...(site.contact.phoneHref && { telephone: site.contact.phoneHref }),
   ...(site.socials.length > 0 && { sameAs: site.socials.map((s) => s.href) }),
 };
 

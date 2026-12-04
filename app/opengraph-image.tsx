@@ -29,7 +29,7 @@ export default async function OpengraphImage() {
         <img src={logo} width={600} height={80} alt="" />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2 }}>{site.tagline}</div>
-          <div style={{ marginTop: 24, fontSize: 28, color: "rgba(255,255,255,0.8)" }}>Brand identity · Graphic design · Web & digital</div>
+          <div style={{ marginTop: 24, fontSize: 28, color: "rgba(255,255,255,0.8)" }}>Logo & Branding · Packaging · Print & Advertising</div>
         </div>
       </div>
     ),

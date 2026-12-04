@@ -1,10 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { services } from "@/lib/content";
-import { cn, prefillContactSubject } from "@/lib/utils";
+import { cn, prefillContactSubject, showWorkCategory } from "@/lib/utils";
 import { SectionHeading } from "../ui/SectionHeading";
 import { RevealGroup, RevealItem, Reveal } from "../ui/Reveal";
 
@@ -20,17 +20,30 @@ const accent = (i: number) => ACCENTS[i % ACCENTS.length];
 
 function ServiceCta({ title, tone = "light" }: { title: string; tone?: "light" | "dark" }) {
   return (
-    <a
-      href="#contact"
-      onClick={() => prefillContactSubject(`Project enquiry — ${title}`)}
-      className={cn(
-        "group/cta inline-flex items-center gap-2 text-sm font-semibold transition-colors",
-        tone === "dark" ? "text-brand-300 hover:text-white" : "text-brand-700 hover:text-ink-900",
-      )}
-    >
-      Discuss this service
-      <ArrowUpRight className="size-4 transition-transform duration-500 ease-out-expo group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" aria-hidden />
-    </a>
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <a
+        href="#work"
+        onClick={() => showWorkCategory(title)}
+        className={cn(
+          "group/cta inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-bold transition-colors",
+          tone === "dark" ? "bg-white text-ink-950 hover:bg-sun-300" : "bg-ink-900 text-white hover:bg-coral-500 hover:text-ink-950",
+        )}
+      >
+        See projects
+        <ArrowRight className="size-4 transition-transform duration-500 ease-out-expo group-hover/cta:translate-x-1" aria-hidden />
+      </a>
+      <a
+        href="#contact"
+        onClick={() => prefillContactSubject(`Project enquiry — ${title}`)}
+        className={cn(
+          "group/cta inline-flex items-center gap-2 text-sm font-semibold transition-colors",
+          tone === "dark" ? "text-brand-300 hover:text-white" : "text-brand-700 hover:text-ink-900",
+        )}
+      >
+        Discuss this service
+        <ArrowUpRight className="size-4 transition-transform duration-500 ease-out-expo group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" aria-hidden />
+      </a>
+    </div>
   );
 }
 
@@ -68,7 +81,7 @@ export function Services() {
           />
           <Reveal delay={0.2} className="max-w-sm">
             <p className="text-mist-600">
-              From the first sketch of a mark to a complete digital presence — one studio, one coherent visual language.
+              From the first sketch of a logo to the box on the shelf and the poster on the wall — one studio, one coherent visual language.
             </p>
           </Reveal>
         </div>

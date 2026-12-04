@@ -143,6 +143,35 @@ export function ProjectCover({ variant }: { variant: Project["cover"] }) {
         </Svg>
       );
 
+    // Packaging — stand-up pouch range
+    case "pouch":
+      return (
+        <Svg bg={C.sand}>
+          <Shadow id={uid} />
+          <rect x="0" y="470" width="800" height="130" fill="#e8e4dc" />
+          <circle cx="660" cy="110" r="120" fill={C.tealLight} opacity=".35" />
+          {[
+            { x: 110, tone: C.coral, accent: C.sun, rot: -6 },
+            { x: 300, tone: C.navy, accent: C.teal, rot: 0 },
+            { x: 490, tone: C.teal, accent: C.coral, rot: 6 },
+          ].map((b, i) => (
+            <g key={i} filter={f} transform={`rotate(${b.rot} ${b.x + 100} 470)`}>
+              {/* pouch body with gusset curve */}
+              <path d={`M${b.x} 150 h200 v300 q0 20 -20 22 h-160 q-20 -2 -20 -22 Z`} fill={C.white} />
+              <rect x={b.x} y="150" width="200" height="22" fill="#ece8e0" />
+              <path d={`M${b.x} 290 h200 v160 q0 20 -20 22 h-160 q-20 -2 -20 -22 Z`} fill={b.tone} />
+              <circle cx={b.x + 100} cy="245" r="38" fill={b.accent} />
+              <Mark x={b.x + 100} y={245} s={0.75} a={b.tone} b={b.accent === C.sun ? C.teal : C.sun} />
+              <rect x={b.x + 40} y="330" width="120" height="14" rx="7" fill={i === 1 ? C.cream : C.white} />
+              <rect x={b.x + 60} y="356" width="80" height="8" rx="4" fill={C.white} opacity=".6" />
+              <circle cx={b.x + 70} cy="420" r="10" fill={b.accent} />
+              <circle cx={b.x + 100} cy="420" r="10" fill={C.white} opacity=".7" />
+              <circle cx={b.x + 130} cy="420" r="10" fill={b.accent} />
+            </g>
+          ))}
+        </Svg>
+      );
+
     // Editorial — open magazine spread
     case "type":
       return (

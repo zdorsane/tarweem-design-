@@ -11,7 +11,7 @@
  */
 
 import type { LucideIcon } from "lucide-react";
-import { Fingerprint, PenTool, MonitorSmartphone, Package, Megaphone, Clapperboard } from "lucide-react";
+import { Fingerprint, Package, Printer } from "lucide-react";
 
 export const site = {
   name: "Takween Design",
@@ -24,17 +24,19 @@ export const site = {
   tagline: "Design that gives form to ideas.",
   // PLACEHOLDER — meta description
   description:
-    "Takween Design is a creative design studio shaping brand identities, digital experiences and visual communication with clarity, precision and character.",
+    "Takween Design is a creative design studio specialised in logo & branding, packaging, and print & advertising — crafted with clarity, precision and character.",
   locale: "en_US",
   contact: {
-    // PLACEHOLDER — replace with the real contact details (set to "" to hide a line)
-    email: "hello@takween-design.com",
-    phone: "",
+    // Supplied by the client (set a value to "" to hide a line)
+    email: "takweencreative@gmail.com",
+    phone: "0797 63 02 79",
+    phoneHref: "+213797630279", // international format for tel: links (Algeria)
     location: "",
     hours: "",
   },
-  // Add real profiles only, e.g. { label: "Instagram", href: "https://instagram.com/…" }
-  socials: [] as { label: string; href: string }[],
+  // Add the exact profile URL to show the Instagram icon in the footer and contact section, e.g.
+  // { label: "Instagram", href: "https://www.instagram.com/<handle>/" }
+  socials: [] as { label: "Instagram" | "Facebook" | "Behance" | "LinkedIn"; href: string }[],
 };
 
 export const nav = [
@@ -54,11 +56,11 @@ export const hero = {
   headlineEnd: "to bold ideas.",
   // PLACEHOLDER
   description:
-    "Brand identities, digital experiences and visual systems — crafted with strategy, precision and a distinctive point of view.",
+    "Logos, brand identities, packaging and print — crafted with strategy, precision and a distinctive point of view.",
   primaryCta: { label: "Start a project", href: "#contact" },
   secondaryCta: { label: "Explore our work", href: "#work" },
   // Disciplines in the marquee — keep in sync with `services`
-  marquee: ["Brand identity", "Graphic design", "Web & digital", "Packaging", "Social content", "Motion"],
+  marquee: ["Logo & Branding", "Packaging", "Print & Advertising"],
 };
 
 export const about = {
@@ -97,51 +99,34 @@ export type Service = {
   deliverables: string[];
 };
 
-// PLACEHOLDER — confirm the studio's actual service list
+// The studio's three service categories (confirmed by the client).
+// Descriptions and deliverables are starter copy — PLACEHOLDER, adjust freely.
 export const services: Service[] = [
   {
-    id: "brand-identity",
-    title: "Brand identity",
+    id: "branding",
+    title: "Logo & Branding",
     icon: Fingerprint,
-    summary: "Logos, visual languages and brand guidelines that give your organisation a coherent, recognisable presence.",
-    deliverables: ["Logo & mark design", "Colour & type systems", "Brand guidelines", "Stationery"],
-  },
-  {
-    id: "graphic-design",
-    title: "Graphic design",
-    icon: PenTool,
-    summary: "Editorial, print and communication design — from brochures and reports to posters and signage.",
-    deliverables: ["Print & editorial", "Corporate documents", "Posters & signage", "Event materials"],
-  },
-  {
-    id: "web-digital",
-    title: "Web & digital",
-    icon: MonitorSmartphone,
-    summary: "Websites and digital interfaces designed for clarity, performance and a seamless experience on every screen.",
-    deliverables: ["UI / UX design", "Websites & landing pages", "Design systems", "Prototypes"],
+    summary: "Logos and complete brand identities that make your business recognisable, credible and consistent everywhere it appears.",
+    deliverables: ["Logo design", "Visual identity", "Colour & typography", "Brand guidelines", "Business cards & stationery", "Brand mockups"],
   },
   {
     id: "packaging",
     title: "Packaging",
     icon: Package,
-    summary: "Packaging that stands out on the shelf and tells your product's story the moment it is picked up.",
-    deliverables: ["Packaging systems", "Labels", "Product ranges", "Print-ready files"],
+    summary: "Packaging that stands out on the shelf, tells your product's story and turns a first glance into a purchase.",
+    deliverables: ["Packaging design", "Labels & stickers", "Product ranges", "Boxes & pouches", "3D mockups", "Print-ready files"],
   },
   {
-    id: "social-content",
-    title: "Social content",
-    icon: Megaphone,
-    summary: "Consistent, on-brand visual content and templates that keep your social channels sharp and recognisable.",
-    deliverables: ["Content templates", "Campaign visuals", "Art direction", "Brand kits"],
-  },
-  {
-    id: "motion",
-    title: "Motion design",
-    icon: Clapperboard,
-    summary: "Animated logos, explainers and motion assets that bring your identity to life across digital channels.",
-    deliverables: ["Logo animation", "Social motion", "Explainer videos", "Presentation motion"],
+    id: "print-advertising",
+    title: "Print & Advertising",
+    icon: Printer,
+    summary: "Print and advertising visuals that capture attention and communicate clearly — from flyers to large-format campaigns.",
+    deliverables: ["Flyers & brochures", "Posters & roll-ups", "Catalogues & menus", "Billboards & signage", "Social media ads", "Campaign visuals"],
   },
 ];
+
+/** Category names used to group portfolio projects — one per service. */
+export const workCategories = services.map((s) => s.title);
 
 export type Project = {
   id: string;
@@ -150,22 +135,28 @@ export type Project = {
   year?: string;
   description: string;
   /** Visual composition used until real imagery is supplied. */
-  cover: "orbit" | "grid" | "stack" | "wave" | "type" | "arc";
-  /** Set an image path (e.g. "/images/work/project-1.jpg") to use a real cover. */
+  cover: "orbit" | "grid" | "stack" | "wave" | "type" | "arc" | "pouch";
+  /**
+   * Real artwork: put the file in /public/images/work/ and set e.g. "/images/work/logo-01.jpg".
+   * Only add work Takween Design actually created (it is shown as studio work).
+   */
   image?: string;
-  /** Marks the slot as a placeholder; shows a discreet "Sample" tag on the site. */
+  /** Alt text describing the real image (required when `image` is set). */
+  imageAlt?: string;
+  /** Marks the slot as a placeholder; shows a discreet "Concept" tag on the site. */
   placeholder: boolean;
 };
 
-// PLACEHOLDER — no real projects were supplied. These are original concept
-// visuals (visible "Concept" tag), not client work. Replace with real case studies.
+// PLACEHOLDER — original concept visuals (visible "Concept" tag), not client work.
+// To add real work: set `image`, `imageAlt`, a real `title`/`description`, and `placeholder: false`.
+// `category` must be one of `workCategories`.
 export const projects: Project[] = [
-  { id: "p1", title: "Identity system", category: "Brand identity", description: "Concept visual for a brand identity: logo mark, stationery and a colour system working together. A real case study will replace this slot.", cover: "orbit", placeholder: true },
-  { id: "p2", title: "Website & app", category: "Web & digital", description: "Concept visual for a digital experience: responsive website and mobile interface built on one design system. A real case study will replace this slot.", cover: "grid", placeholder: true },
-  { id: "p3", title: "Product range", category: "Packaging", description: "Concept visual for a packaging range: bottles and boxes sharing a recognisable visual language. A real case study will replace this slot.", cover: "stack", placeholder: true },
-  { id: "p4", title: "Editorial layout", category: "Graphic design", description: "Concept visual for an editorial project: magazine spread with a bold typographic grid. A real case study will replace this slot.", cover: "type", placeholder: true },
-  { id: "p5", title: "Social campaign", category: "Social content", description: "Concept visual for a social campaign: feed design and post templates. A real case study will replace this slot.", cover: "wave", placeholder: true },
-  { id: "p6", title: "Logo in motion", category: "Motion design", description: "Concept visual for a motion project: an animated mark, frame by frame. A real case study will replace this slot.", cover: "arc", placeholder: true },
+  { id: "b1", title: "Identity system", category: "Logo & Branding", description: "Concept visual for a brand identity: logo mark, business cards and letterhead working as one system.", cover: "orbit", placeholder: true },
+  { id: "b2", title: "Logo exploration", category: "Logo & Branding", description: "Concept visual showing a logo mark explored and refined across several variations.", cover: "arc", placeholder: true },
+  { id: "k1", title: "Product range", category: "Packaging", description: "Concept visual for a packaging range: bottles and boxes sharing one recognisable visual language.", cover: "stack", placeholder: true },
+  { id: "k2", title: "Pouch collection", category: "Packaging", description: "Concept visual for stand-up pouches: one structure, a colour per flavour.", cover: "pouch", placeholder: true },
+  { id: "p1", title: "Brochure & catalogue", category: "Print & Advertising", description: "Concept visual for print: a brochure spread with a bold typographic grid.", cover: "type", placeholder: true },
+  { id: "p2", title: "Ad campaign", category: "Print & Advertising", description: "Concept visual for an advertising campaign: posters and social ads built on one idea.", cover: "wave", placeholder: true },
 ];
 
 // PLACEHOLDER — differentiators phrased as commitments, not claims.
