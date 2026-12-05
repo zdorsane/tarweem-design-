@@ -149,19 +149,22 @@ export type Project = {
   placeholder: boolean;
 };
 
-// PLACEHOLDER — original concept visuals (visible "Concept" tag), not client work.
+// Concept projects for invented brands (AI-generated mockup photos, visible "Concept" tag) — not client work.
 // To add real work: set `image`, `imageAlt`, a real `title`/`description`, and `placeholder: false`.
 // `category` must be one of `workCategories`.
 export const projects: Project[] = [
-  { id: "b1", title: "Identity system", category: "Logo & Branding", description: "Concept visual for a brand identity: logo mark, business cards and letterhead working as one system.", cover: "orbit", placeholder: true },
-  { id: "b3", title: "Logo collection", category: "Logo & Branding", description: "Concept visual: six original logos for invented brands, from emblem to monogram, each built on simple geometry.", cover: "logos", placeholder: true },
-  { id: "b2", title: "Logo exploration", category: "Logo & Branding", description: "Concept visual showing a logo mark explored and refined across several variations.", cover: "arc", placeholder: true },
-  { id: "k1", title: "Product range", category: "Packaging", description: "Concept visual for a packaging range: bottles and boxes sharing one recognisable visual language.", cover: "stack", placeholder: true },
-  { id: "k2", title: "Pouch collection", category: "Packaging", description: "Concept visual for stand-up pouches: one structure, a colour per flavour.", cover: "pouch", placeholder: true },
-  { id: "k3", title: "Tea range", category: "Packaging", description: "Concept visual for an invented tea brand: one box system, a colour and a pattern per flavour.", cover: "tea", placeholder: true },
-  { id: "p1", title: "Brochure & catalogue", category: "Print & Advertising", description: "Concept visual for print: a brochure spread with a bold typographic grid.", cover: "type", placeholder: true },
-  { id: "p2", title: "Ad campaign", category: "Print & Advertising", description: "Concept visual for an advertising campaign: posters and social ads built on one idea.", cover: "wave", placeholder: true },
-  { id: "p3", title: "Posters & roll-up", category: "Print & Advertising", description: "Concept visual for a retail campaign: posters, a roll-up banner and flyers sharing one bold visual idea.", cover: "poster", placeholder: true },
+  // Logo & Branding
+  { id: "b1", title: "Sahrou — Architecture studio", category: "Logo & Branding", description: "Concept identity for an invented architecture studio: a sun rising over a dune line, set in navy, coral and sand, carried across business cards, letterhead, envelope and notebook.", image: "/images/work/branding-sahrou.jpg", imageAlt: "Stationery set for the concept brand Sahrou: navy business cards, letterhead, envelope and notebook with a coral sun logo", cover: "orbit", placeholder: true },
+  { id: "b2", title: "Noura — Café", category: "Logo & Branding", description: "Concept identity for an invented neighbourhood café: an eight-point star mark in warm yellow and navy, applied to the round sign, awning and window graphics.", image: "/images/work/branding-noura.jpg", imageAlt: "Storefront of the concept café Noura with a round illuminated star sign and navy awning", cover: "logos", placeholder: true },
+  { id: "b3", title: "Mawja — Lifestyle brand", category: "Logo & Branding", description: "Concept identity for an invented surf and lifestyle brand: a three-wave mark designed to work on merchandise, from tote bags to caps, mugs and stickers.", image: "/images/work/branding-mawja.jpg", imageAlt: "Merchandise for the concept brand Mawja: tote bag, turquoise cap, mug and stickers with a wave logo", cover: "arc", placeholder: true },
+  // Packaging
+  { id: "k1", title: "Pastora — Pasta range", category: "Packaging", description: "Concept packaging for an invented pasta brand: one pouch system with turquoise and coral shapes, a window on the product and a clear name per shape.", image: "/images/work/packaging-pastora.jpg", imageAlt: "Four pasta pouches for the concept brand Pastora: penne, fusilli, spaghetti and farfalle", cover: "pouch", placeholder: true },
+  { id: "k2", title: "Kahwati — Specialty coffee", category: "Packaging", description: "Concept packaging for an invented specialty coffee: stand-up pouches in navy, coral and turquoise, with a coffee-bean mark and a label per roast.", image: "/images/work/packaging-kahwati.jpg", imageAlt: "Three coffee pouches for the concept brand Kahwati in navy, coral and turquoise", cover: "stack", placeholder: true },
+  { id: "k3", title: "Olivra — Tea collection", category: "Packaging", description: "Concept packaging for an invented tea brand: one box system, a colour and an olive-leaf pattern per flavour — Mint, Citrus and Berry.", image: "/images/work/packaging-olivra-tea.jpg", imageAlt: "Three tea boxes for the concept brand Olivra in turquoise, yellow and coral with fresh mint and lemon", cover: "tea", placeholder: true },
+  // Print & Advertising
+  { id: "p1", title: "Fenka — Street campaign", category: "Print & Advertising", description: "Concept advertising campaign for an invented sneaker brand: bold \u201cMove Free\u201d posters in coral and turquoise for outdoor display.", image: "/images/work/print-fenka-posters.jpg", imageAlt: "Two street posters for the concept sneaker brand Fenka reading Move Free", cover: "wave", placeholder: true },
+  { id: "p2", title: "Olivra — Brochure & catalogue", category: "Print & Advertising", description: "Concept print collateral for an invented olive oil brand: tri-fold brochure, flyer and product catalogue sharing one editorial layout.", image: "/images/work/print-olivra-brochure.jpg", imageAlt: "Brochure, flyer and catalogue for the concept olive oil brand Olivra on a wooden desk", cover: "type", placeholder: true },
+  { id: "p3", title: "Nexa Summit — Event booth", category: "Print & Advertising", description: "Concept event identity for an invented tech conference: roll-up banners and a branded counter built from one geometric system.", image: "/images/work/print-nexa-rollup.jpg", imageAlt: "Exhibition booth for the concept conference Nexa Summit with two roll-up banners and a branded counter", cover: "poster", placeholder: true },
 ];
 
 // PLACEHOLDER — differentiators phrased as commitments, not claims.
