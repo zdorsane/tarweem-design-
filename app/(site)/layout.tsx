@@ -3,7 +3,7 @@ import { Kalam, Open_Sans, Reem_Kufi } from "next/font/google";
 import { site } from "@/lib/content";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Cursor } from "@/components/motion/Cursor";
-import "./globals.css";
+import "../globals.css";
 
 // Brand typography, matched to the official logo:
 // - "Takween" is set in Segoe UI Bold → Open Sans (same designer, near-identical humanist forms) is its web counterpart.

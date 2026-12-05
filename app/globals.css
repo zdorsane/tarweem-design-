@@ -312,3 +312,17 @@ html.lenis, html.lenis body { height: auto; }
   -webkit-text-stroke-width: 2px;
   -webkit-text-stroke-color: var(--stroke, var(--color-ink-900));
 }
+
+/* ---------- Arabic (marketplace /ar) ---------- */
+html.lang-ar {
+  --font-display: var(--font-cairo), "Segoe UI", Tahoma, sans-serif;
+  --font-sans: var(--font-cairo), "Segoe UI", Tahoma, sans-serif;
+}
+html.lang-ar .eyebrow {
+  letter-spacing: 0;
+}
+html.lang-ar .accent-script {
+  font-family: var(--font-cairo), sans-serif;
+  font-weight: 800;
+  transform: none;
+}
