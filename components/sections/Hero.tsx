@@ -208,7 +208,7 @@ export function Hero() {
           {/* Rotating badge */}
           <motion.div style={l4} className="absolute -bottom-2 right-[2%] sm:-right-3">
             <motion.a
-              href="#work"
+              href="#inspiration"
               tabIndex={-1}
               className="pointer-events-auto relative grid size-32 place-items-center rounded-full bg-coral-500 text-ink-950 shadow-[0_25px_50px_-15px_rgb(255_107_87/0.8)] sm:size-36"
               initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.5, rotate: -90 }}

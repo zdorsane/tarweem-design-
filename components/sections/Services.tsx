@@ -22,14 +22,14 @@ function ServiceCta({ title, tone = "light" }: { title: string; tone?: "light" |
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
       <a
-        href="#work"
+        href="#inspiration"
         onClick={() => showWorkCategory(title)}
         className={cn(
           "group/cta inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-bold transition-colors",
           tone === "dark" ? "bg-white text-ink-950 hover:bg-sun-300" : "bg-ink-900 text-white hover:bg-coral-500 hover:text-ink-950",
         )}
       >
-        See projects
+        See inspiration
         <ArrowRight className="size-4 transition-transform duration-500 ease-out-expo group-hover/cta:translate-x-1" aria-hidden />
       </a>
       <a

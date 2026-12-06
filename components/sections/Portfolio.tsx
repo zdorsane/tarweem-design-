@@ -34,7 +34,7 @@ export function Portfolio() {
   const [filter, setFilter] = useState(ALL);
   const visible = filter === ALL ? projects : projects.filter((p) => p.category === filter);
 
-  // Services → "See projects" opens the matching category
+  // Services → "See inspiration" opens the matching category
   useEffect(() => {
     const on = (e: Event) => setFilter((e as CustomEvent<string>).detail);
     window.addEventListener(WORK_FILTER_EVENT, on);
@@ -42,7 +42,7 @@ export function Portfolio() {
   }, []);
 
   return (
-    <section id="work" aria-labelledby="work-title" className="relative bg-mist-50">
+    <section id="inspiration" aria-labelledby="inspiration-title" className="relative bg-mist-50">
       <HorizontalGallery items={visible} filter={filter} setFilter={setFilter} onOpen={setSelected} />
       <MobileGallery items={visible} filter={filter} setFilter={setFilter} onOpen={setSelected} />
       <ProjectDialog project={selected} onClose={() => setSelected(null)} />
@@ -87,9 +87,9 @@ function Heading({ className, withId, filter, setFilter, layoutId }: { className
     <div className={className}>
       <p className="eyebrow flex items-center gap-3 text-coral-600">
         <span className="h-px w-8 bg-current" aria-hidden />
-        Selected work
+        Inspiration
       </p>
-      <h2 id={withId ? "work-title" : undefined} className="display-lg mt-5 text-balance text-ink-900">
+      <h2 id={withId ? "inspiration-title" : undefined} className="display-lg mt-5 text-balance text-ink-900">
         Projects that take <span className="accent-script">shape</span>.
       </h2>
       <p className="lead mt-6 max-w-md text-pretty">{intro}</p>

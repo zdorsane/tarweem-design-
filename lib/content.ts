@@ -45,7 +45,7 @@ export const nav = [
   { label: "Home", href: "#top" },
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
+  { label: "Inspiration", href: "#inspiration" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -63,7 +63,7 @@ export const hero = {
   description:
     "Logos, brand identities, packaging and print — crafted with strategy, precision and a distinctive point of view.",
   primaryCta: { label: "Start a project", href: "#contact" },
-  secondaryCta: { label: "Explore our work", href: "#work" },
+  secondaryCta: { label: "Explore inspiration", href: "#inspiration" },
   // Disciplines in the marquee — keep in sync with `services`
   marquee: ["Logo & Branding", "Packaging", "Print & Advertising"],
 };
