@@ -15,11 +15,13 @@ export function VelocityMarquee({
   baseVelocity = -2.5,
   className,
   tone = "light",
+  size = "lg",
 }: {
   items: string[];
   baseVelocity?: number;
   className?: string;
   tone?: "light" | "dark";
+  size?: "lg" | "sm";
 }) {
   const reduce = useReducedMotion();
   const base = useMotionValue(0);
@@ -51,7 +53,8 @@ export function VelocityMarquee({
     <div className={cn("overflow-hidden py-6", className)} aria-hidden>
       <motion.div
         className={cn(
-          "flex w-max whitespace-nowrap font-display text-[clamp(3rem,9vw,8.5rem)] font-extrabold leading-[1.1] tracking-[-0.04em]",
+          "flex w-max whitespace-nowrap font-display font-extrabold leading-[1.1] tracking-[-0.04em]",
+          size === "sm" ? "text-[clamp(1.75rem,5vw,3.75rem)]" : "text-[clamp(3rem,9vw,8.5rem)]",
           tone === "dark" ? "text-white" : "text-ink-900",
         )}
         style={{ x, skewX: reduce ? 0 : skew, ["--stroke" as string]: tone === "dark" ? "#ffffff" : "var(--color-ink-900)" }}
