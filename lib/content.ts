@@ -28,7 +28,7 @@ export const site = {
   locale: "en_US",
   contact: {
     // Supplied by the client (set a value to "" to hide a line)
-    email: "takweencreative@gmail.com",
+    email: "abdoumoumendz@gmail.com",
     phone: "0797 63 02 79",
     phoneHref: "+213797630279", // international format for tel: links (Algeria)
     location: "",
