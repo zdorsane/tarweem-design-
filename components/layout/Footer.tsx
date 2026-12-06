@@ -23,27 +23,10 @@ export function Footer() {
       <VelocityMarquee tone="dark" size="sm" baseVelocity={2} items={["Let's create", "Takween Design", "Bold ideas", "Made with care"]} className="border-b border-white/10 py-4 md:py-5" />
 
       <div className="container-x pb-6 pt-10 md:pt-12">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-3 lg:grid-cols-12 lg:gap-8">
-          <div className="col-span-2 md:col-span-3 lg:col-span-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-4 lg:grid-cols-12 lg:gap-8">
+          <div className="col-span-2 md:col-span-4 lg:col-span-4">
             <Logo tone="light" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-mist-400">{site.description}</p>
-            {site.socials.length > 0 && (
-              <ul className="mt-5 flex gap-2.5" aria-label="Social media">
-                {site.socials.map((s) => (
-                  <li key={s.href}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${site.name} on ${s.label}`}
-                      className="grid size-10 place-items-center rounded-full text-white ring-1 ring-white/20 transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:bg-coral-500 hover:text-ink-950 hover:ring-coral-500"
-                    >
-                      <SocialIcon label={s.label} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
           </div>
 
           <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-6">
@@ -77,7 +60,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="col-span-2 min-w-0 md:col-span-1 lg:col-span-3">
+          <div className="col-span-2 min-w-0 lg:col-span-3">
             <h2 className="eyebrow text-mist-400">Contact</h2>
             <ul className="mt-3 space-y-1">
               {contactRows.map((row) => {
