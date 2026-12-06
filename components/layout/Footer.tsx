@@ -1,5 +1,5 @@
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { nav, services, site } from "@/lib/content";
+import { marketplace, nav, services, site } from "@/lib/content";
 import { Logo } from "./Logo";
 import { VelocityMarquee } from "../motion/VelocityMarquee";
 import { SocialIcon } from "../ui/SocialIcon";
@@ -56,6 +56,11 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a href={marketplace.href} className="font-semibold text-sun-300 transition-colors hover:text-coral-300">
+                  {marketplace.label}
+                </a>
+              </li>
             </ul>
           </nav>
 

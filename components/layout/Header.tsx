@@ -2,7 +2,8 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { nav, site } from "@/lib/content";
+import { Store } from "lucide-react";
+import { marketplace, nav, site } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 import { Button } from "../ui/Button";
@@ -118,6 +119,13 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <a
+              href={marketplace.href}
+              className="hidden h-11 items-center gap-2 rounded-full bg-white/70 px-5 text-sm font-bold text-ink-900 ring-1 ring-inset ring-ink-900/15 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink-900 hover:text-white md:inline-flex"
+            >
+              <Store className="size-4" aria-hidden />
+              {marketplace.label}
+            </a>
             <div className="hidden sm:block">
               <Button href="#contact" className="h-11 px-5.5 text-sm">
                 Start a project
@@ -186,9 +194,18 @@ export function Header() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6, duration: 0.6 }}
             >
-              <Button href="#contact" onClick={() => setOpen(false)} className="w-full sm:w-auto">
-                Start a project
-              </Button>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Button href="#contact" onClick={() => setOpen(false)} className="w-full sm:w-auto">
+                  Start a project
+                </Button>
+                <a
+                  href={marketplace.href}
+                  className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-full text-[0.95rem] font-bold text-white ring-1 ring-inset ring-white/30 transition-colors hover:bg-white hover:text-ink-950 sm:w-auto sm:px-7"
+                >
+                  <Store className="size-4.5" aria-hidden />
+                  {marketplace.label}
+                </a>
+              </div>
               {site.contact.email && (
                 <a href={`mailto:${site.contact.email}`} className="mt-6 block text-sm text-mist-400 hover:text-white">
                   {site.contact.email}

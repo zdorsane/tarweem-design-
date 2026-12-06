@@ -49,6 +49,9 @@ export const nav = [
   { label: "Contact", href: "#contact" },
 ];
 
+/** Entry point of the designer services marketplace (sign in / sign up, French by default). */
+export const marketplace = { label: "Marketplace", href: "/fr/login" };
+
 export const hero = {
   eyebrow: "Creative design studio",
   // Rendered line by line with a masked reveal. PLACEHOLDER — headline
