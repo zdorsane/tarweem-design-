@@ -9,17 +9,17 @@ import { LocaleSwitch } from "./LocaleSwitch";
 export function MarketHeader({ locale, d, profile }: { locale: Locale; d: Dictionary; profile: Profile | null }) {
   return (
     <header className="sticky top-0 z-40 border-b border-mist-200 bg-white/85 backdrop-blur-xl">
-      <div className="container-x flex h-16 items-center justify-between gap-4">
+      <div className="container-x flex h-16 items-center justify-between gap-3">
         <a href={`/${locale}/inspiration`} className="flex shrink-0 items-center gap-3" aria-label={d.common.brand}>
-          <Logo className="!h-6" />
+          <Logo className="!h-5 sm:!h-6" />
           <span className="hidden rounded-full bg-coral-500/15 px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-coral-700 sm:inline">
             Marketplace
           </span>
         </a>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <a
             href={`/${locale}/inspiration`}
-            className="inline-flex h-10 items-center gap-2 rounded-full px-3 text-sm font-semibold text-ink-700 transition-colors hover:bg-mist-100 sm:px-4"
+            className="hidden h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold text-ink-700 transition-colors hover:bg-mist-100 sm:inline-flex"
           >
             <Sparkles className="size-4 text-coral-500" aria-hidden />
             <span className="hidden sm:inline">{d.nav.inspiration}</span>
@@ -51,7 +51,7 @@ export function MarketHeader({ locale, d, profile }: { locale: Locale; d: Dictio
               <a href={`/${locale}/login`} className="hidden h-10 items-center rounded-full px-4 text-sm font-semibold text-ink-700 hover:bg-mist-100 sm:inline-flex">
                 {d.nav.login}
               </a>
-              <a href={`/${locale}/signup`} className="inline-flex h-10 items-center rounded-full bg-ink-900 px-4 text-sm font-semibold text-white hover:bg-coral-500 hover:text-ink-950">
+              <a href={`/${locale}/signup`} className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-ink-900 px-3.5 text-sm font-semibold text-white hover:bg-coral-500 hover:text-ink-950 sm:px-4">
                 {d.nav.signup}
               </a>
             </>

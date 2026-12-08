@@ -15,10 +15,11 @@ export function LocaleSwitch({ locale, label }: { locale: Locale; label: string 
       href={href}
       hrefLang={other}
       lang={other}
-      className="inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold text-ink-700 ring-1 ring-inset ring-mist-200 transition-colors hover:bg-ink-900 hover:text-white"
+      aria-label={label}
+      className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-semibold text-ink-700 ring-1 ring-inset ring-mist-200 transition-colors hover:bg-ink-900 hover:text-white sm:px-4"
     >
       <Languages className="size-4" aria-hidden />
-      {label}
+      <span className="hidden sm:inline">{label}</span>
     </a>
   );
 }
