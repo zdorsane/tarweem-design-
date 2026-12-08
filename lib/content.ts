@@ -50,7 +50,7 @@ export const nav = [
 ];
 
 /** Entry point of the designer services marketplace (sign in / sign up, French by default). */
-export const marketplace = { label: "Marketplace", href: "/fr/login" };
+export const marketplace = { label: "Marketplace", href: "/fr/inspiration" };
 
 export const hero = {
   eyebrow: "Creative design studio",

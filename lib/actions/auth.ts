@@ -15,7 +15,8 @@ function str(form: FormData, key: string) {
 
 /** Only allow redirects to our own dashboard pages. */
 function safeNext(locale: Locale, next: string) {
-  return next.startsWith(`/${locale}/dashboard`) ? next : `/${locale}/dashboard`;
+  const allowed = [`/${locale}/dashboard`, `/${locale}/inspiration`, `/${locale}/designers/`];
+  return allowed.some((p) => next.startsWith(p)) && !next.includes("//") ? next : `/${locale}/dashboard`;
 }
 
 async function origin() {

@@ -8,7 +8,7 @@ export async function proxy(request: NextRequest) {
   const [, first, second] = pathname.split("/");
 
   // /marketplace, /dashboard, /login… without a locale → default French
-  if (first && !LOCALES.includes(first) && ["dashboard", "login", "signup", "marketplace"].includes(first)) {
+  if (first && !LOCALES.includes(first) && ["dashboard", "login", "signup", "marketplace", "inspiration", "designers"].includes(first)) {
     const url = request.nextUrl.clone();
     url.pathname = `/fr${pathname}`;
     return NextResponse.redirect(url);
@@ -35,5 +35,5 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Marketplace routes only — the marketing site and static assets stay untouched.
-  matcher: ["/(fr|ar)/:path*", "/(dashboard|login|signup|marketplace)/:path*", "/(dashboard|login|signup|marketplace)"],
+  matcher: ["/(fr|ar)/:path*", "/(dashboard|login|signup|marketplace|inspiration|designers)/:path*", "/(dashboard|login|signup|marketplace|inspiration)"],
 };

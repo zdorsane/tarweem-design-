@@ -1,4 +1,4 @@
-import { LayoutDashboard, LogOut } from "lucide-react";
+import { LayoutDashboard, LogOut, Sparkles } from "lucide-react";
 import { Suspense } from "react";
 import { Logo } from "@/components/layout/Logo";
 import { signOut } from "@/lib/actions/auth";
@@ -10,13 +10,20 @@ export function MarketHeader({ locale, d, profile }: { locale: Locale; d: Dictio
   return (
     <header className="sticky top-0 z-40 border-b border-mist-200 bg-white/85 backdrop-blur-xl">
       <div className="container-x flex h-16 items-center justify-between gap-4">
-        <a href={`/${locale}/dashboard`} className="flex shrink-0 items-center gap-3" aria-label={d.common.brand}>
+        <a href={`/${locale}/inspiration`} className="flex shrink-0 items-center gap-3" aria-label={d.common.brand}>
           <Logo className="!h-6" />
           <span className="hidden rounded-full bg-coral-500/15 px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-coral-700 sm:inline">
             Marketplace
           </span>
         </a>
         <div className="flex items-center gap-2">
+          <a
+            href={`/${locale}/inspiration`}
+            className="inline-flex h-10 items-center gap-2 rounded-full px-3 text-sm font-semibold text-ink-700 transition-colors hover:bg-mist-100 sm:px-4"
+          >
+            <Sparkles className="size-4 text-coral-500" aria-hidden />
+            <span className="hidden sm:inline">{d.nav.inspiration}</span>
+          </a>
           <Suspense>
             <LocaleSwitch locale={locale} label={d.common.switchTo} />
           </Suspense>

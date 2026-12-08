@@ -1,20 +1,22 @@
 "use client";
 
-import { LayoutDashboard, UserRound } from "lucide-react";
+import { Images, LayoutDashboard, ShieldCheck, Sparkles, UserRound } from "lucide-react";
 import { usePathname } from "next/navigation";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import type { Role } from "@/lib/market/types";
 import { cn } from "@/lib/utils";
 
-/** Sidebar on desktop, horizontal scroller on mobile. Items grow with each phase. */
+/** Sidebar on desktop, horizontal scroller on mobile. Items depend on the role. */
 export function DashboardNav({ locale, d, role }: { locale: Locale; d: Dictionary; role: Role }) {
   const pathname = usePathname();
   const base = `/${locale}/dashboard`;
   const items = [
     { href: base, label: d.nav.dashboard, Icon: LayoutDashboard, exact: true },
+    ...(role !== "client" ? [{ href: `${base}/portfolio`, label: d.nav.portfolio, Icon: Images }] : []),
+    ...(role === "admin" ? [{ href: `${base}/moderation`, label: d.nav.moderation, Icon: ShieldCheck }] : []),
     { href: `${base}/profile`, label: d.nav.profile, Icon: UserRound },
+    { href: `/${locale}/inspiration`, label: d.nav.inspiration, Icon: Sparkles },
   ];
-  void role; // role-specific items (services, orders, moderation…) are added in later phases
   return (
     <nav aria-label={d.nav.menu} className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 lg:flex-col lg:overflow-visible">
       {items.map(({ href, label, Icon, exact }) => {

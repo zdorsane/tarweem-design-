@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTra
 import { ArrowUpRight, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { projects, workCategories, type Project } from "@/lib/content";
+import { marketplace, projects, workCategories, type Project } from "@/lib/content";
 import { cn, prefillContactSubject, WORK_FILTER_EVENT } from "@/lib/utils";
 import { ProjectCover } from "../ui/ProjectCover";
 import { SampleTag } from "../ui/SampleTag";
@@ -94,6 +94,13 @@ function Heading({ className, withId, filter, setFilter, layoutId }: { className
       </h2>
       <p className="lead mt-6 max-w-md text-pretty">{intro}</p>
       <Filters filter={filter} setFilter={setFilter} layoutId={layoutId} />
+      <a
+        href={marketplace.href}
+        className="group mt-6 inline-flex items-center gap-2 rounded-full bg-coral-500 px-5 py-3 text-sm font-bold text-ink-950 shadow-[0_12px_30px_-12px_rgb(255_107_87/0.8)] transition-all hover:-translate-y-0.5 hover:bg-sun-400"
+      >
+        Explore the designer community
+        <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+      </a>
     </div>
   );
 }
