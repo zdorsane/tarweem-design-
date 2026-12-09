@@ -16,10 +16,14 @@ import { Fingerprint, Package, Printer } from "lucide-react";
 export const site = {
   name: "Takween Design",
   shortName: "Takween",
-  // Explicit URL wins; on Vercel, fall back to the project's production domain.
+  // Explicit URL wins; production uses the official domain; previews/local fall back sensibly.
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
+    (process.env.VERCEL_ENV === "production"
+      ? "https://takween-design.com"
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "http://localhost:3000"),
   // PLACEHOLDER — positioning line
   tagline: "Design that gives form to ideas.",
   // PLACEHOLDER — meta description

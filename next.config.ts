@@ -10,6 +10,13 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
+  // www and the old *.vercel.app address both resolve to the official domain.
+  async redirects() {
+    return [
+      { source: "/:path*", has: [{ type: "host", value: "www.takween-design.com" }], destination: "https://takween-design.com/:path*", permanent: true },
+      { source: "/:path*", has: [{ type: "host", value: "takween-design-topaz.vercel.app" }], destination: "https://takween-design.com/:path*", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

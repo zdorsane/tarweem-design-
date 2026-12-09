@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "node scripts/migrate.mjs && next build",
+    "dev": "node init && next dev",
+    "build": "node init && node scripts/migrate.mjs && next build",
     "migrate": "node scripts/migrate.mjs",
-    "start": "next start",
+    "start": "node init && next start",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
