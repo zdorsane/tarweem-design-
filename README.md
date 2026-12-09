@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://takween-design-topaz.vercel.app"><strong>Voir le site en ligne</strong></a>
+  <a href="https://takween-design.com"><strong>Voir le site en ligne</strong></a>
 </p>
 
 ---
@@ -43,7 +43,7 @@
 
 Le site est hébergé sur Vercel (projet `takween-design`) et relié à ce dépôt : chaque push sur `main` déclenche un déploiement en production.
 
-Le domaine Vercel sert d'URL canonique par défaut. Pour un domaine personnalisé, ajoutez-le dans Vercel, puis définissez `NEXT_PUBLIC_SITE_URL`.
+Domaine officiel : **takween-design.com** (Namecheap, DNS `A @` et `A www` → `76.76.21.21`). `www` et l'ancienne adresse `*.vercel.app` redirigent vers lui (voir `next.config.ts`).
 
 ## Lancer le projet
 
